@@ -7,7 +7,7 @@ The initial purpose of this fork is to for myself to document and understand how
 3. [[Find your board|board]]
 4. Build
    1. [[Build from scratch|build]]
-   2. [[Build with prebuilt toolchain|build_with_prebuilt_toolchain]]
+   2. [[Build with prebuilt toolchain|build-with-prebuilt-toolchain]]
 6. [[Run in QEMU|qemu]]
 7. [[Run on board|flashing]]
 
