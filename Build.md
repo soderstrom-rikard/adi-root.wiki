@@ -1,4 +1,9 @@
-Now that you know your architecture and board configuration names, and also have all the necessary packages its time to build the root ;) 
+Now that you know your architecture and board configuration names, and also have all the necessary packages its time to build the root ;)
+
+In general,
+* The toolchain is built by buildscript/BuildToolChain script
+* U-boot is build by setting the PATH to bfin toolchain, make bf527-ezkit_defconfig, make all
+* Linux is built using buildroot, with external toolchain.
 
 ### Build toolchain
 In this fork of buildroot, a minimal configration file can be located at ` configs/blackfin_527_defconfig `
