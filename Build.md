@@ -72,6 +72,34 @@ In general it is `make BOARD=<board>` where `<board>` is the name of the header 
 
 Here `make <board>_config` will only generate the board configuration file from given config, and `make all` builds everything in current config. If you do not set `BUILD_DIR` variable, the make commands output will be in the local directory which is not a wanted situation.
 
+### Building ADI-Buildroot distribution (uClinux distro replacement)
+
+##### Semi-automatic
+
+Unavailable
+
+##### Manually
+
+```bash
+   export CROSS_COMPILE=bfin-uclinux-
+   cd ${ADI_ROOT}/sources/buildroot
+   make bf527-ezkit_defconfig
+   make menuconfig
+```
+
+The cross-compile variable here says we want a flat file format,
+therefore we use **bf527-ezkit_defconfig**, if we had used `bfin-linux-uclibc-`
+in the cross-compile variable we should use **bf527-ezkit-fdpic_defconfig** instead.
+For a list of available configs look in `${ADI_ROOT}/sources/buildroot/configs`
+
+####### Setting the CROSS_COMPILE environment variable
+
+| File format         | CROSS_COMPILE variable |
+| ------------------- | ---------------------- |
+| elf                 | bfin-elf-              |
+| flat                | bfin-uclinux-          |
+| fdpic               | bfin-linux-uclibc-     |
+
 ## Building with [[Buildroot|git://git.buildroot.net/buildroot]]
 
 ### Build toolchain
