@@ -82,9 +82,12 @@ Unavailable
 
 ```bash
    export CROSS_COMPILE=bfin-uclinux-
+   export BUILD_DIR=${ADI_ROOT}/build/buildroot
    cd ${ADI_ROOT}/sources/buildroot
-   make bf527-ezkit_defconfig
-   make menuconfig
+   make O=${BUILD_DIR} distclean
+   make O=${BUILD_DIR} bf527-ezkit_defconfig
+   make O=${BUILD_DIR} menuconfig
+   make O=${BUILD_DIR}
 ```
 
 The cross-compile variable here says we want a flat file format,
