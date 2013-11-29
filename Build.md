@@ -38,6 +38,17 @@ In ADI root dir. Alternatively you could do it manually by
                         -u ${ADI_ROOT}/sources/u-boot
 ```
 
+### Setting your path
+
+Before continuing, you should configure your path, either by
+```bash
+   source configure.path
+```
+If you have a non-standard build location prepend the above command with `BUILD_ROOT=PATH_TO_YOUR_BUILD `
+or simply export the path manually
+```bash
+   export PATH=~/github/adi-root/build/bfin-elf/bin:~/github/adi-root/build/bfin-uclinux/bin:~/github/adi-root/build/bfin-linux-uclibc/bin:${PATH}
+```
 
 ## Building with [[Buildroot|git://git.buildroot.net/buildroot]]
 
