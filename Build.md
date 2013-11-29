@@ -100,38 +100,7 @@ For a list of available configs look in `${ADI_ROOT}/sources/buildroot/configs`
 | flat                | bfin-uclinux-          |
 | fdpic               | bfin-linux-uclibc-     |
 
-## Building with [[Buildroot|git://git.buildroot.net/buildroot]]
+## Alternative build
 
-### Build toolchain
-In this fork of buildroot, a minimal configration file can be located at ` configs/blackfin_527_defconfig `
-
-Run
-```bash
-make menuconfig
-```
-
-1. Load `$BUILDROOT/configs/blackfin_527_defconfig`
-2. Under `Target Options`, verify that `Target Architecture (Blackfin)` and `Target CPU (bf527)`
-3. Save as `$BUILDROOT/.config` and exit
-
-Run
-```bash
-make
-```
-
-If you have followed all the [[Prerequisites|prerequisites]] then you should now have a built toolchain
-
-If you have removed any packages or made any mayor changes in the config when its already built, issue
-```bash
-make clean all &> build.log
-```
-This will also save both stdout and stderr to the file build.log
-
-### Build u-boot
-Repeat the process as for the toolchain and change number 3 to
-
-3. Enter `Bootloaders` and select by hitting `y` the `U-Boot` entry
-4. Edit `boardname` entry to `bf527-ezkit`
-5. Save as `$BUILDROOT/.config` and exit
-
-### Build uclinux
+Building with buildroot.net sources is also possible, however these sources are generally not
+the latest, those are the ones provided by adi. See [[Building with buildroot.net|build-with-buildroot]]
