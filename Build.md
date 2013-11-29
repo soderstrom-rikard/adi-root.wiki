@@ -62,12 +62,15 @@ In general it is `make <board>_config` where board is the name of the header fil
 ##### Manually
 
 ```bash
+   export UBOOT_BUILDDIR=${ADI_ROOT}/build/u-boot
+   mkdir -p ${UBOOT_BUILDDIR}
    cd ${ADI_ROOT}/sources/u-boot
-   make bf527-ezkit_config
-   make all
+   make O=${UBOOT_BUILDDIR} distclean
+   make O=${UBOOT_BUILDDIR} bf527-ezkit_config
+   make O=${UBOOT_BUILDDIR} all
 ```
 
-Here `make <board>_config` will only generate the board configuration file from given config, and `make all` builds everything in current config.
+Here `make <board>_config` will only generate the board configuration file from given config, and `make all` builds everything in current config. If you do not use the `O=PATH` option in the make commands the output will be in the local directory which is not a wanted situation.
 
 ## Building with [[Buildroot|git://git.buildroot.net/buildroot]]
 
