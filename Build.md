@@ -5,6 +5,42 @@ In general,
 * U-boot is build by setting the PATH to bfin toolchain, make bf527-ezkit_defconfig, make all
 * Linux is built using buildroot, with external toolchain.
 
+## Building from ADI Live sources
+
+### Build toolchain
+
+In this project there is a root level Makefile you can use
+
+```bash
+   make toolchain
+```
+It will put 
+```bash
+build
+├── bfin-elf
+├── bfin-linux-uclibc
+├── bfin-uclinux
+├── kernel_build
+└── logs
+```
+In ADI root dir. Alternatively you could do it manually by
+```bash
+    export ADI_ROOT=${PWD}
+    git clone git://git.code.sf.net/p/adi-buildroot/code sources/buildroot sources/buildroot
+    git clone git://git.code.sf.net/p/adi-toolchain/blackfin sources/toolchain sources/toolchain
+    git clone git://git.code.sf.net/p/adi-u-boot/code sources/u-boot sources/u-boot
+    git clone git://git.code.sf.net/p/adi-linux/code sources/uclinux sources/uclinux
+
+    ${ADI_ROOT}/sources/toolchain/buildscript/BuildToolChain \
+                        -b ${ADI_ROOT}/build \
+                        -k ${ADI_ROOT}/sources/uclinux \
+                        -s ${ADI_ROOT}/sources/toolchain \
+                        -u ${ADI_ROOT}/sources/u-boot
+```
+
+
+## Building with [[Buildroot|git://git.buildroot.net/buildroot]]
+
 ### Build toolchain
 In this fork of buildroot, a minimal configration file can be located at ` configs/blackfin_527_defconfig `
 
