@@ -50,6 +50,25 @@ or simply export the path manually
    export PATH=~/github/adi-root/build/bfin-elf/bin:~/github/adi-root/build/bfin-uclinux/bin:~/github/adi-root/build/bfin-linux-uclibc/bin:${PATH}
 ```
 
+### Building u-boot
+
+##### Semi-automatic
+
+```bash
+   make bf527-ezkit_config
+```
+In general it is `make <board>_config` where board is the name of the header files in **include/configs/** directory.
+
+##### Manually
+
+```bash
+   cd ${ADI_ROOT}/sources/u-boot
+   make bf527-ezkit_config
+   make all
+```
+
+Here `make <board>_config` will only generate the board configuration file from given config, and `make all` builds everything in current config.
+
 ## Building with [[Buildroot|git://git.buildroot.net/buildroot]]
 
 ### Build toolchain
