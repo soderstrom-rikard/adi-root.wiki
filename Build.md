@@ -55,9 +55,9 @@ or simply export the path manually
 ##### Semi-automatic
 
 ```bash
-   make bf527-ezkit_config
+   make BOARD=bf527-ezkit u-boot
 ```
-In general it is `make <board>_config` where board is the name of the header files in **include/configs/** directory.
+In general it is `make BOARD=<board>` where `<board>` is the name of the header files in **include/configs/** directory.
 
 ##### Manually
 
