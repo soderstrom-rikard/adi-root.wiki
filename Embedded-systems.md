@@ -42,7 +42,7 @@ If you aren't already in the group dialout (add yourself)
 ```
 
 Restart x (or logout and back in again), for the group update to take effect.
-Power on your blackfin device and user kermit to communicate with it
+Power on your blackfin device and use kermit (or **screen**) to communicate with it
 ```bash
    $ kermit -l /dev/ttyUSB0 -b 57600 -C connect
    Connecting to /dev/ttyUSB0, speed 57600
